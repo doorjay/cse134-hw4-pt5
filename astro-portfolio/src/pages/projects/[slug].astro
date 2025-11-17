@@ -1,0 +1,10 @@
+---
+import { getEntryBySlug } from "astro:content";
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+
+const { slug } = Astro.params;
+const entry = await getEntryBySlug("projects", slug);
+if (!entry) throw new Error(`Project not found: ${slug}`);
+---
+
+<ProjectLayout {...entry} />

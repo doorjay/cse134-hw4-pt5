@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import ProjectCard from "../components/ProjectCard.astro";
+
+const projects = await getCollection("projects");
+---
+
+<BaseLayout title="Home">
+  <h1>Welcome to My Portfolio</h1>
+  <p>This is a collection of my personal and academic projects.</p>
+
+  <h2>Featured Projects</h2>
+  <div class="projects-grid">
+    {projects.slice(0, 3).map(entry => (
+      <ProjectCard entry={entry} />
+    ))}
+  </div>
+</BaseLayout>
