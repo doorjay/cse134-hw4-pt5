@@ -1,0 +1,12 @@
+---
+const { entry } = Astro.props;
+const { data } = entry;
+---
+
+<article class="project-card">
+  <img src={data.image} alt={data.title} />
+  <h3>
+    <a href={`/projects/${entry.slug}`}>{data.title}</a>
+  </h3>
+  <p>{data.description}</p>
+</article>
